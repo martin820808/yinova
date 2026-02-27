@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yinova 产品原理讲解手册</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #111111;
+      --bg-code: #1a1a1a;
+      --gold: #c9a227;
+      --gold-dim: #9a7b20;
+      --text: #f0eeec;
+      --text-dim: #a8a6a4;
+      --border: rgba(201, 162, 39, 0.3);
+      --success: #4ade80;
+      --info: #60a5fa;
+      --warning: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(180deg, rgba(201,162,39,0.1) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .header h1 {
+      font-size: 2.5rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      margin-bottom: 16px;
+    }
+    .header .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+    .header .version {
+      display: inline-block;
+      padding: 6px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--gold-dim);
+    }
+    
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      z-index: 100;
+      margin-bottom: 40px;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .nav a {
+      color: var(--text-dim);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .nav a:hover {
+      color: var(--gold);
+      background: rgba(201,162,39,0.1);
+    }
+    
+    /* Sections */
+    section {
+      margin-bottom: 60px;
+    }
+    h2 {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      letter-spacing: 0.1em;
+    }
+    h3 {
+      font-size: 1.3rem;
+      color: var(--gold-dim);
+      margin: 32px 0 16px;
+    }
+    h4 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin: 24px 0 12px;
+    }
+    p {
+      margin-bottom: 16px;
+      color: var(--text-dim);
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title .icon {
+      font-size: 1.4rem;
+    }
+    
+    /* Grid */
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    
+    /* Code */
+    pre, code {
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 0.9rem;
+    }
+    pre {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    code {
+      background: rgba(201,162,39,0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: var(--gold);
+    }
+    pre code {
+      background: none;
+      padding: 0;
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: rgba(201,162,39,0.1);
+      color: var(--gold);
+      font-weight: 500;
+    }
+    td {
+      color: var(--text-dim);
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin: 16px 0;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 8px;
+      color: var(--text-dim);
+    }
+    li strong {
+      color: var(--text);
+    }
+    
+    /* Diagrams */
+    .diagram {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      margin: 24px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .diagram pre {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      display: inline-block;
+      text-align: left;
+    }
+    .diagram-title {
+      color: var(--gold-dim);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    /* Flow */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .flow-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 20px;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    .flow-arrow {
+      color: var(--gold-dim);
+      font-size: 1.2rem;
+    }
+    
+    /* Tags */
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .tag-api { background: rgba(96,165,250,0.2); color: var(--info); }
+    .tag-core { background: rgba(201,162,39,0.2); color: var(--gold); }
+    .tag-data { background: rgba(74,222,128,0.2); color: var(--success); }
+    .tag-ui { background: rgba(251,191,36,0.2); color: var(--warning); }
+    
+    /* Highlight */
+    .highlight {
+      background: rgba(201,162,39,0.1);
+      border-left: 4px solid var(--gold);
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .highlight-title {
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    /* TOC */
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 32px;
+      margin-bottom: 40px;
+    }
+    .toc h3 {
+      color: var(--gold);
+      margin: 0 0 16px 0;
+      font-size: 1.1rem;
+    }
+    .toc ol {
+      counter-reset: toc;
+      list-style: none;
+      padding: 0;
+    }
+    .toc > ol > li {
+      counter-increment: toc;
+      margin-bottom: 12px;
+    }
+    .toc > ol > li::before {
+      content: counter(toc) ". ";
+      color: var(--gold-dim);
+      font-weight: 600;
+    }
+    .toc a {
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+    .toc a:hover {
+      color: var(--gold);
+    }
+    .toc ol ol {
+      margin-top: 8px;
+      margin-left: 20px;
+    }
+    .toc ol ol li {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.4rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav-inner { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Yinova</h1>
+  <p class="subtitle">多AI员工协同办公平台 · 产品原理讲解手册</p>
+  <span class="version">v1.3.1 · 64卦群控面板</span>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#overview">系统概述</a>
+    <a href="#architecture">架构设计</a>
+    <a href="#modules">核心模块</a>
+    <a href="#dataflow">数据流程</a>
+    <a href="#api">API接口</a>
+    <a href="#tech">技术实现</a>
+    <a href="#deploy">部署方案</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- 目录 -->
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#overview">系统概述</a>
+      <ol>
+        <li><a href="#concept">核心概念</a></li>
+        <li><a href="#features">功能特性</a></li>
+      </ol>
+    </li>
+    <li><a href="#architecture">架构设计</a>
+      <ol>
+        <li><a href="#overall-arch">整体架构图</a></li>
+        <li><a href="#component-arch">组件架构</a></li>
+      </ol>
+    </li>
+    <li><a href="#modules">核心模块详解</a>
+      <ol>
+        <li><a href="#yin-module">阴模块（总控网关）</a></li>
+        <li><a href="#hex-module">卦模块（64个AI节点）</a></li>
+        <li><a href="#yang-module">阳模块（技能组装）</a></li>
+        <li><a href="#panel-module">面板模块（Web控制台）</a></li>
+        <li><a href="#project-module">项目模块</a></li>
+        <li><a href="#skill-module">技能模块</a></li>
+      </ol>
+    </li>
+    <li><a href="#dataflow">数据流程</a>
+      <ol>
+        <li><a href="#chat-flow">对话流程</a></li>
+        <li><a href="#task-flow">任务执行流程</a></li>
+        <li><a href="#config-flow">配置同步流程</a></li>
+      </ol>
+    </li>
+    <li><a href="#api">API接口详解</a></li>
+    <li><a href="#tech">技术实现原理</a></li>
+    <li><a href="#deploy">部署与运维</a></li>
+  </ol>
+</div>
+
+<!-- 1. 系统概述 -->
+<section id="overview">
+  <h2>一、系统概述</h2>
+  
+  <div id="concept">
+    <h3>1.1 核心概念</h3>
+    <p>Yinova 是一个基于易经64卦理念设计的多AI员工协同办公平台。系统采用「阴阳」二元架构，以「阴」为总控网关，统领64个「卦」作为独立AI工作节点，通过「阳」进行技能配置和协调。</p>
+    
+    <div class="highlight">
+      <div class="highlight-title">设计哲学</div>
+      <p>借鉴《易经》六十四卦的哲学思想，每个卦代表一个独立的AI实例，具有独特的「卦德」和能力画像。阴为统领，阳为配置，形成一个有机协作的AI团队。</p>
+    </div>
+    
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-title"><span class="icon">☯</span>阴（Yin）</div>
+        <p>平台总控网关，负责：</p>
+        <ul>
+          <li>自主决策项目方案</li>
+          <li>智能选卦协调团队</li>
+          <li>任务拆解与分配</li>
+          <li>项目验收与沟通</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">☰</span>卦（Hexagram）</div>
+        <p>64个独立AI工作节点：</p>
+        <ul>
+          <li>每卦独立进程运行</li>
+          <li>具有能力画像</li>
+          <li>可挂载不同技能</li>
+          <li>执行具体任务</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">☷</span>阳（Yang）</div>
+        <p>技能组装与配置：</p>
+        <ul>
+          <li>按项目配置技能</li>
+          <li>自动技能推荐</li>
+          <li>技能模板管理</li>
+          <li>LLM智能配置</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <div id="features">
+    <h3>1.2 功能特性</h3>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">统一管理</div>
+        <p>通过Web面板统一控制所有openclaw实例，一站式管理64个AI节点的启停、配置和监控。</p>
+      </div>
+      <div class="card">
+        <div class="card-title">一键部署</div>
+        <p>安装脚本自动配置所有组件，支持Mac/Linux/Windows(WSL)，填写API Key即可使用。</p>
+      </div>
+      <div class="card">
+        <div class="card-title">项目空间</div>
+        <p>创建项目、选择卦象、分配任务，支持项目模板快速创建，卦群聊讨论模式。</p>
+      </div>
+      <div class="card">
+        <div class="card-title">智能协调</div>
+        <p>阴主网关自动分析任务需求，匹配最合适的卦，进行能力评估和任务分配。</p>
+      </div>
+      <div class="card">
+        <div class="card-title">技能系统</div>
+        <p>可扩展的技能库，包含Summarize、GitHub、Wacli等多种技能，支持自定义技能开发。</p>
+      </div>
+      <div class="card">
+        <div class="card-title">实时监控</div>
+        <p>系统负载监控、卦运行状态检测、端口占用检查、健康检查API。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 架构设计 -->
+<section id="architecture">
+  <h2>二、架构设计</h2>
+  
+  <div id="overall-arch">
+    <h3>2.1 整体架构图</h3>
+    <div class="diagram">
+      <div class="diagram-title">Yinova 系统架构</div>
+      <pre>
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              用户层 (User Layer)                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐    │
+│  │  Web 浏览器   │  │  终端 TUI    │  │  API 调用    │  │  Webhook     │    │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘    │
+└─────────┼──────────────────┼──────────────────┼──────────────────┼──────────┘
+          │                  │                  │                  │
+          ▼                  ▼                  ▼                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           控制层 (Control Layer)                             │
+│  ┌────────────────────────────────────────────────────────────────────┐    │
+│  │                     Panel Web (Express Server)                      │    │
+│  │                         端口: 3999                                  │    │
+│  │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │    │
+│  │  │ 静态页面服务 │ │ REST API   │ │ 进程管理    │ │ 配置管理    │  │    │
+│  │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘  │    │
+│  └────────────────────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────────────────────┘
+          │                                    │
+          ▼                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           网关层 (Gateway Layer)                             │
+│                                                                              │
+│  ┌────────────────────────────┐    ┌────────────────────────────────────┐  │
+│  │     阴 · 主网关 (Yin)       │    │        64 卦 · 子网关               │  │
+│  │     端口: 18789             │    │        端口: 18791 ~ 18854         │  │
+│  │  ┌──────────────────────┐  │    │  ┌─────┐ ┌─────┐ ┌─────┐ ┌─────┐  │  │
+│  │  │ Gateway HTTP/WS      │  │    │  │ 乾  │ │ 坤  │ │ ... │ │未济 │  │  │
+│  │  │ chatCompletions API  │  │    │  │18791│ │18792│ │     │ │18854│  │  │
+│  │  │ Agent 执行引擎        │  │    │  └──┬──┘ └──┬──┘ └──┬──┘ └──┬──┘  │  │
+│  │  │ 决策与协调            │  │    │     │       │       │       │     │  │
+│  │  └──────────────────────┘  │    │     ▼       ▼       ▼       ▼     │  │
+│  └────────────────────────────┘    │  独立 openclaw 实例 + TUI 终端    │  │
+│                                    └────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+          │                                    │
+          ▼                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           存储层 (Storage Layer)                             │
+│                                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────────┐  │
+│  │   config.json    │  │  workers.conf    │  │    panel-web/data/       │  │
+│  │   (全局配置)      │  │  (卦端口映射)    │  │   - projects.json       │  │
+│  └──────────────────┘  └──────────────────┘  │   - chat_*.json         │  │
+│                                              │   - hexagrams.json      │  │
+│  ┌──────────────────┐  ┌──────────────────┐  │   - decisions.json      │  │
+│  │   yin/           │  │   hexes/         │  │   - revenue.json        │  │
+│  │   moltbot.json   │  │   {卦名}/        │  └──────────────────────────┘  │
+│  │   workspace/     │  │   moltbot.json   │                                │
+│  │   agents/        │  │   workspace/     │  ┌──────────────────────────┐  │
+│  └──────────────────┘  │   agents/        │  │   skills/skills.json    │  │
+│                        └──────────────────┘  └──────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+          │
+          ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           AI 服务层 (AI Service Layer)                       │
+│                                                                              │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌──────────┐  │
+│  │ 智谱 ZAI   │ │ OpenAI    │ │ Anthropic  │ │ Moonshot   │ │ Ollama   │  │
+│  │ GLM-5     │ │ GPT-4o    │ │ Claude     │ │ Kimi       │ │ 本地模型  │  │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘ └──────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+      </pre>
+    </div>
+  </div>
+  
+  <div id="component-arch">
+    <h3>2.2 组件架构</h3>
+    <div class="diagram">
+      <div class="diagram-title">目录结构</div>
+      <pre>
+yinova/
+├── openclaw/              # AI框架（install.sh 自动拉取）
+│   ├── openclaw.mjs       # 主入口
+│   ├── dist/              # 编译产物
+│   └── node_modules/      # 依赖（含 @mariozechner/pi-ai 模型目录）
+│
+├── hex-template/          # 卦模板
+│   └── moltbot.json       # 模板配置文件
+│
+├── hexes/                 # 64卦目录（install.sh 生成）
+│   ├── 乾/                # 卦1
+│   │   ├── moltbot.json   # 该卦配置
+│   │   ├── workspace/     # 工作空间
+│   │   │   ├── output/    # 产出目录
+│   │   │   └── LABEL.txt  # 卦标签
+│   │   └── agents/main/   # Agent状态
+│   ├── 坤/                # 卦2
+│   └── ...                # 卦3~64
+│
+├── yin/                   # 阴主网关
+│   ├── moltbot.json       # 阴配置
+│   ├── start-yin.sh       # 启动脚本
+│   └── workspace/         # 阴工作空间
+│       ├── IDENTITY.md    # 身份定义
+│       ├── SOUL.md        # 灵魂设定
+│       ├── MEMORY.md      # 记忆文件
+│       └── skills/        # 阴专属技能
+│           └── panel-control/
+│
+├── panel-web/             # Web面板
+│   ├── server.js          # Express服务器（核心）
+│   ├── public/            # 静态前端
+│   │   ├── index.html     # 主面板
+│   │   ├── projects.html  # 项目空间
+│   │   ├── project.html   # 项目详情
+│   │   ├── yang.html      # 阳配置
+│   │   ├── skills.html    # 技能管理
+│   │   ├── config.html    # 系统配置
+│   │   └── i18n.js        # 国际化
+│   └── data/              # 数据存储
+│       ├── projects.json  # 项目列表
+│       ├── chat_*.json    # 聊天记录
+│       └── hexagrams.json # 卦画像
+│
+├── skills/                # 技能库
+│   ├── skills.json        # 技能定义
+│   ├── summarize/         # 摘要技能
+│   ├── github/            # GitHub技能
+│   └── ...
+│
+├── config.json            # 全局配置
+├── workers.conf           # 卦端口映射
+├── install.sh             # 安装脚本
+├── start-panel.sh         # 启动脚本
+└── start-worker.sh        # 卦启动脚本
+      </pre>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 核心模块详解 -->
+<section id="modules">
+  <h2>三、核心模块详解</h2>
+  
+  <div id="yin-module">
+    <h3>3.1 阴模块（总控网关）</h3>
+    <span class="tag tag-core">核心模块</span>
+    <span class="tag tag-api">HTTP/WS Gateway</span>
+    
+    <h4>功能定位</h4>
+    <p>阴是整个平台的「大脑」和「决策中心」，负责理解用户需求、协调64卦、管理项目全生命周期。</p>
+    
+    <h4>技术实现</h4>
+    <div class="card">
+      <div class="card-title">网关服务</div>
+      <ul>
+        <li><strong>端口</strong>：18789（可配置）</li>
+        <li><strong>协议</strong>：HTTP + WebSocket</li>
+        <li><strong>API</strong>：/v1/chat/completions（OpenAI兼容）</li>
+        <li><strong>认证</strong>：Bearer Token（可选）</li>
+      </ul>
+    </div>
+    
+    <h4>配置文件 (yin/moltbot.json)</h4>
+    <pre><code>{
+  "gateway": {
+    "port": 18789,
+    "auth": { "token": "your_gateway_token" },
+    "http": {
+      "endpoints": {
+        "chatCompletions": { "enabled": true }
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/path/to/yin/workspace",
+      "model": { "primary": "zai/glm-5" }
+    }
+  }
+}</code></pre>
+    
+    <h4>阴的身份定义</h4>
+    <div class="card">
+      <div class="card-title">IDENTITY.md 核心内容</div>
+      <ul>
+        <li><strong>角色</strong>：平台总控（管理者）</li>
+        <li><strong>职责</strong>：自主决策项目、智能选卦、启停管理、任务分配、验收沟通</li>
+        <li><strong>能力</strong>：通过面板API直接控制所有卦的启停和协调</li>
+        <li><strong>工作方式</strong>：用户只需说明需求，阴会自主分析、决策、执行</li>
+      </ul>
+    </div>
+    
+    <div class="diagram">
+      <div class="diagram-title">阴的决策流程</div>
+      <pre>
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│  接收用户    │    │  分析需求    │    │  决策方案    │    │  执行协调    │
+│  任务描述    │ ─► │  理解意图    │ ─► │  选卦/分工   │ ─► │  启动卦      │
+└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
+                                                                │
+                                                                ▼
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│  结果汇报    │ ◄─ │  验收整合    │ ◄─ │  监控进度    │ ◄─ │  分配任务    │
+│  给用户      │    │  检查产出    │    │  收集结果    │    │  给各卦      │
+└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
+      </pre>
+    </div>
+  </div>
+  
+  <div id="hex-module">
+    <h3>3.2 卦模块（64个AI节点）</h3>
+    <span class="tag tag-core">核心模块</span>
+    <span class="tag tag-api">独立进程</span>
+    
+    <h4>功能定位</h4>
+    <p>每个卦是一个独立的openclaw实例，具有自己的工作空间、技能配置和状态。卦可以接收任务、执行工具调用、产出文件。</p>
+    
+    <h4>64卦列表</h4>
+    <div class="card">
+      <table>
+        <tr>
+          <th>序号</th><th>ID</th><th>名称</th><th>端口</th>
+          <th>序号</th><th>ID</th><th>名称</th><th>端口</th>
+        </tr>
+        <tr>
+          <td>1</td><td>qian</td><td>乾</td><td>18791</td>
+          <td>33</td><td>h33</td><td>遯</td><td>18823</td>
+        </tr>
+        <tr>
+          <td>2</td><td>kun</td><td>坤</td><td>18792</td>
+          <td>34</td><td>h34</td><td>大壮</td><td>18824</td>
+        </tr>
+        <tr>
+          <td>3</td><td>tai</td><td>泰</td><td>18793</td>
+          <td>35</td><td>h35</td><td>晋</td><td>18825</td>
+        </tr>
+        <tr>
+          <td>...</td><td>...</td><td>...</td><td>...</td>
+          <td>...</td><td>...</td><td>...</td><td>...</td>
+        </tr>
+        <tr>
+          <td>32</td><td>h32</td><td>恒</td><td>18822</td>
+          <td>64</td><td>h64</td><td>未济</td><td>18854</td>
+        </tr>
+      </table>
+    </div>
+    
+    <h4>卦的能力画像</h4>
+    <pre><code>{
+  "id": "qian",
+  "name": "乾",
+  "workerId": 1,
+  "capabilities": {
+    "coding": 5,      // 编程能力
+    "writing": 5,     // 写作能力
+    "trading": 5,     // 交易能力
+    "marketing": 5,   // 营销能力
+    "design": 5,      // 设计能力
+    "analysis": 5     // 分析能力
+  },
+  "expertise": [],           // 专业领域
+  "currentProject": null,    // 当前项目
+  "status": "idle",          // idle/working/learning/upgrading
+  "performance": {
+    "revenue": 0,
+    "tasksCompleted": 0,
+    "avgRating": 0
+  }
+}</code></pre>
+    
+    <h4>卦的工作流程</h4>
+    <div class="flow">
+      <div class="flow-item">面板点击启动</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-item">start-worker.sh</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-item">启动Gateway</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-item">打开TUI终端</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-item">等待任务</div>
+    </div>
+  </div>
+  
+  <div id="yang-module">
+    <h3>3.3 阳模块（技能组装）</h3>
+    <span class="tag tag-ui">前端页面</span>
+    <span class="tag tag-api">API调用</span>
+    
+    <h4>功能定位</h4>
+    <p>阳负责为每个卦配置技能。用户可以按项目为不同的卦分配不同的技能组合，也可以使用「阳·自动配置」让LLM智能推荐。</p>
+    
+    <h4>技能配置流程</h4>
+    <div class="diagram">
+      <div class="diagram-title">阳配置流程</div>
+      <pre>
+┌─────────────────────────────────────────────────────────────────┐
+│                        yang.html 页面                           │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌──────────────────┐                                           │
+│  │ 1. 选择项目       │  GET /api/projects                        │
+│  └────────┬─────────┘                                           │
+│           ▼                                                      │
+│  ┌──────────────────┐                                           │
+│  │ 2. 加载项目卦象   │  GET /api/projects/:id                    │
+│  │    + 技能库      │  GET /api/skills                          │
+│  └────────┬─────────┘                                           │
+│           ▼                                                      │
+│  ┌──────────────────────────────────────────────────┐           │
+│  │ 3. 为每个卦勾选技能                               │           │
+│  │    ┌─────────────────────────────────────────┐  │           │
+│  │    │  乾: □ Summarize ☑ GitHub ☑ Wacli      │  │           │
+│  │    │  坤: ☑ Summarize □ GitHub ☑ Filesystem │  │           │
+│  │    │  泰: ☑ Agent Browser □ GitHub □ Gog    │  │           │
+│  │    └─────────────────────────────────────────┘  │           │
+│  └────────┬─────────────────────────────────────────┘           │
+│           ▼                                                      │
+│  ┌──────────────────┐                                           │
+│  │ 4. 保存配置       │  PUT /api/projects/:id                    │
+│  │    hexSkills:    │  body: { hexSkills: { qian: [...], ... } }│
+│  └──────────────────┘                                           │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────┐           │
+│  │ 可选: 阳·自动配置                                 │           │
+│  │  POST /api/projects/:id/yang-configure           │           │
+│  │  → 调用阴网关LLM → 返回推荐的hexSkills            │           │
+│  └──────────────────────────────────────────────────┘           │
+└─────────────────────────────────────────────────────────────────┘
+      </pre>
+    </div>
+    
+    <h4>自动配置原理</h4>
+    <p>「阳·自动配置」功能通过调用阴网关的LLM能力，根据项目名称、描述和可用技能，智能推荐每个卦应该配置哪些技能。</p>
+    <pre><code>// 自动配置 Prompt 示例
+你是 Yinova 的「阳」配置 Agent。根据项目信息，为每个卦分配合适的技能。
+
+项目名称：周报分析
+本项目卦象：qian(乾), kun(坤)
+可用技能：summarize, github, wacli, byte-rover, agent-browser, gog, filesystem
+
+请输出一个 JSON 对象：
+{
+  "hexSkills": { "qian": ["summarize", "filesystem"], "kun": ["summarize"] }
+}</code></pre>
+  </div>
+  
+  <div id="panel-module">
+    <h3>3.4 面板模块（Web控制台）</h3>
+    <span class="tag tag-ui">前端</span>
+    <span class="tag tag-api">后端</span>
+    <span class="tag tag-core">核心</span>
+    
+    <h4>功能定位</h4>
+    <p>Web面板是整个系统的控制中心，提供可视化界面管理所有功能。</p>
+    
+    <h4>后端服务 (server.js)</h4>
+    <div class="card">
+      <div class="card-title">技术栈</div>
+      <ul>
+        <li><strong>框架</strong>：Express.js</li>
+        <li><strong>端口</strong>：3999（可配置）</li>
+        <li><strong>中间件</strong>：CORS、JSON解析、可选鉴权</li>
+        <li><strong>静态服务</strong>：public/ 目录</li>
+      </ul>
+    </div>
+    
+    <h4>核心功能</h4>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">进程管理</div>
+        <ul>
+          <li>启动/停止阴网关</li>
+          <li>启动/停止64卦</li>
+          <li>终端窗口复用</li>
+          <li>端口占用检测</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">配置管理</div>
+        <ul>
+          <li>API Key 管理</li>
+          <li>模型提供商切换</li>
+          <li>端口配置</li>
+          <li>同步到所有实例</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">项目管理</div>
+        <ul>
+          <li>项目CRUD</li>
+          <li>选卦配置</li>
+          <li>任务分配</li>
+          <li>项目模板</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">对话系统</div>
+        <ul>
+          <li>与阴对话</li>
+          <li>与卦单聊/群聊</li>
+          <li>聊天历史管理</li>
+          <li>任务轮询</li>
+        </ul>
+      </div>
+    </div>
+    
+    <h4>前端页面</h4>
+    <table>
+      <tr>
+        <th>页面</th>
+        <th>路径</th>
+        <th>功能</th>
+      </tr>
+      <tr>
+        <td>主面板</td>
+        <td>index.html</td>
+        <td>太极图、64卦网格、系统监控、启停控制</td>
+      </tr>
+      <tr>
+        <td>项目空间</td>
+        <td>projects.html</td>
+        <td>项目列表、新建项目、与阴全局对话</td>
+      </tr>
+      <tr>
+        <td>项目详情</td>
+        <td>project.html</td>
+        <td>选卦、与阴/卦对话、任务管理、卦环形展示</td>
+      </tr>
+      <tr>
+        <td>阳配置</td>
+        <td>yang.html</td>
+        <td>技能组装、自动配置、技能模板</td>
+      </tr>
+      <tr>
+        <td>技能管理</td>
+        <td>skills.html</td>
+        <td>技能库CRUD</td>
+      </tr>
+      <tr>
+        <td>系统配置</td>
+        <td>config.html</td>
+        <td>API Key、模型选择、端口配置</td>
+      </tr>
+    </table>
+  </div>
+  
+  <div id="project-module">
+    <h3>3.5 项目模块</h3>
+    <span class="tag tag-data">数据存储</span>
+    <span class="tag tag-api">REST API</span>
+    
+    <h4>数据结构</h4>
+    <pre><code>{
+  "id": "p1",
+  "name": "周报分析项目",
+  "description": "自动分析团队周报并生成摘要",
+  "type": "other",
+  "status": "planning",           // planning/in-progress/completed
+  "hexIds": ["qian", "kun"],      // 选中的卦
+  "hexSkills": {                  // 每卦的技能配置
+    "qian": ["summarize", "filesystem"],
+    "kun": ["summarize"]
+  },
+  "hexConfig": {},                // 每卦的个性化配置
+  "schedules": [],                // 定时任务
+  "triggers": [],                 // 触发规则
+  "workflows": [],                // 工作流
+  "tasks": [],                    // 任务列表
+  "budget": 0,
+  "revenue": 0,
+  "startDate": "2025-02-26"
+}</code></pre>
+    
+    <h4>项目模板</h4>
+    <div class="card">
+      <div class="card-title">内置模板</div>
+      <ul>
+        <li><strong>周报分析</strong>：单卦(乾) + Summarize + Filesystem</li>
+        <li><strong>PR评审</strong>：双卦(乾、坤) + GitHub + Summarize + Wacli</li>
+        <li><strong>内容流水线</strong>：三卦(乾、坤、泰) + Agent Browser + Summarize + Filesystem</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div id="skill-module">
+    <h3>3.6 技能模块</h3>
+    <span class="tag tag-core">可扩展</span>
+    <span class="tag tag-data">JSON配置</span>
+    
+    <h4>技能定义 (skills/skills.json)</h4>
+    <pre><code>{
+  "version": "1.0",
+  "source": "ClawHub (clawhub.ai)",
+  "skills": [
+    {
+      "id": "summarize",
+      "name": "Summarize",
+      "description": "智能文本摘要，适合讨论总结、报告提炼",
+      "category": "productivity",
+      "clawhubId": "summarize"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "GitHub 集成：仓库、Issue、PR 操作",
+      "category": "development"
+    },
+    {
+      "id": "filesystem",
+      "name": "Filesystem",
+      "description": "本地文件读写（MCP）",
+      "category": "development",
+      "mcpPackage": "@modelcontextprotocol/server-filesystem"
+    }
+  ]
+}</code></pre>
+    
+    <h4>技能分类</h4>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">productivity</div>
+        <ul>
+          <li>Summarize - 文本摘要</li>
+          <li>Gog - Google Workspace集成</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">development</div>
+        <ul>
+          <li>GitHub - 代码仓库操作</li>
+          <li>Wacli - 命令行工具</li>
+          <li>Filesystem - 文件读写</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">automation</div>
+        <ul>
+          <li>ByteRover - 任务自动化</li>
+          <li>Agent Browser - 浏览器自动化</li>
+        </ul>
+      </div>
+    </div>
+    
+    <h4>技能模板</h4>
+    <pre><code>// 内置技能模板
+const SKILL_TEMPLATES = [
+  { id: 'content-ops', name: '内容运营', 
+    skillIds: ['summarize', 'filesystem', 'agent-browser'] },
+  { id: 'dev-ops', name: '开发协作', 
+    skillIds: ['github', 'wacli', 'filesystem'] },
+  { id: 'automation', name: '自动化', 
+    skillIds: ['byte-rover', 'wacli', 'agent-browser'] },
+  { id: 'productivity', name: '效率工具', 
+    skillIds: ['summarize', 'gog', 'filesystem'] }
+];</code></pre>
+  </div>
+</section>
+
+<!-- 4. 数据流程 -->
+<section id="dataflow">
+  <h2>四、数据流程</h2>
+  
+  <div id="chat-flow">
+    <h3>4.1 对话流程</h3>
+    
+    <h4>与阴对话</h4>
+    <div class="diagram">
+      <div class="diagram-title">阴对话流程</div>
+      <pre>
+┌─────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│  前端    │     │  Panel API  │     │  阴网关      │     │  AI 服务    │
+│ project │     │  server.js  │     │  :18789     │     │  (ZAI等)    │
+└────┬────┘     └──────┬──────┘     └──────┬──────┘     └──────┬──────┘
+     │                 │                   │                   │
+     │ POST /api/yin/chat                  │                   │
+     │ { message, projectId }              │                   │
+     │ ─────────────────────►              │                   │
+     │                 │                   │                   │
+     │                 │ 构建 messages     │                   │
+     │                 │ 注入项目上下文     │                   │
+     │                 │                   │                   │
+     │                 │ POST /v1/chat/completions             │
+     │                 │ ──────────────────►                   │
+     │                 │                   │                   │
+     │                 │                   │ 调用 LLM API      │
+     │                 │                   │ ──────────────────►
+     │                 │                   │                   │
+     │                 │                   │ ◄──────────────────
+     │                 │                   │   AI 回复          │
+     │                 │ ◄──────────────────                   │
+     │                 │   返回响应                            │
+     │                 │                   │                   │
+     │ 返回 taskId     │                   │                   │
+     │ ◄───────────────                   │                   │
+     │                 │                   │                   │
+     │ GET /api/yin/task/:taskId (轮询)    │                   │
+     │ ─────────────────────►              │                   │
+     │                 │                   │                   │
+     │ { done: true, reply: "..." }        │                   │
+     │ ◄───────────────                   │                   │
+     │                 │                   │                   │
+     │ 保存到 chat_yin_{projectId}.json    │                   │
+     │                 │                   │                   │
+      </pre>
+    </div>
+    
+    <h4>与卦对话（群聊模式）</h4>
+    <div class="diagram">
+      <div class="diagram-title">卦群聊流程</div>
+      <pre>
+┌─────────┐     ┌─────────────┐     ┌────────┬────────┬────────┐
+│  前端    │     │  Panel API  │     │  卦1   │  卦2   │  卦3   │
+│ project │     │  server.js  │     │ :18791 │ :18792 │ :18793 │
+└────┬────┘     └──────┬──────┘     └───┬────┴───┬────┴───┬────┘
+     │                 │                │        │        │
+     │ POST /api/hex/chat               │        │        │
+     │ { message, hexIds: [1,2,3],      │        │        │
+     │   mode: 'discuss' }              │        │        │
+     │ ─────────────────────►           │        │        │
+     │                 │                │        │        │
+     │                 │ 构建群聊上下文  │        │        │
+     │                 │ (卦名+标签)     │        │        │
+     │                 │                │        │        │
+     │                 │ 并行请求各卦网关 │        │        │
+     │                 │ ───────────────┼────────┼────────►
+     │                 │                │        │        │
+     │                 │ ◄──────────────┼────────┼────────
+     │                 │   各卦回复      │        │        │
+     │                 │                │        │        │
+     │ 返回 taskId     │                │        │        │
+     │ ◄───────────────                │        │        │
+     │                 │                │        │        │
+     │ 轮询获取结果     │                │        │        │
+     │ ─────────────────────►           │        │        │
+     │                 │                │        │        │
+     │ { replies: [卦1回复, 卦2回复, 卦3回复] }    │        │
+     │ ◄───────────────                │        │        │
+     │                 │                │        │        │
+     │ 保存到 chat_discuss_{projectId}.json      │        │
+     │                 │                │        │        │
+      </pre>
+    </div>
+  </div>
+  
+  <div id="task-flow">
+    <h3>4.2 任务执行流程</h3>
+    <div class="diagram">
+      <div class="diagram-title">Agent任务执行</div>
+      <pre>
+┌────────────────────────────────────────────────────────────────────────────┐
+│                          任务执行流程 (Agent Task)                          │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐ │
+│  │  用户在项目  │    │  阴分析需求  │    │  阴选择卦   │    │  分配技能   │ │
+│  │  中发起任务  │ ─► │  拆解任务    │ ─► │  匹配能力   │ ─► │  配置hexSkills│
+│  └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘ │
+│                                                                   │         │
+│                                                                   ▼         │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐ │
+│  │  返回结果给  │ ◄─ │  整合产出   │ ◄─ │  卦执行任务  │ ◄─ │  启动对应卦  │ │
+│  │  用户        │    │  验收检查   │    │  调用工具   │    │  打开TUI    │ │
+│  └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘ │
+│                                              │                              │
+│                                              ▼                              │
+│                                    ┌─────────────────────┐                 │
+│                                    │  产出文件写入        │                 │
+│                                    │  workspace/output/   │                 │
+│                                    │  {projectId}/        │                 │
+│                                    └─────────────────────┘                 │
+└────────────────────────────────────────────────────────────────────────────┘
+      </pre>
+    </div>
+    
+    <h4>能力匹配算法</h4>
+    <pre><code>// 卦能力匹配评分
+function scoreHexagramForNeeds(profile, needs) {
+  // needs: ['coding', 'writing'] 等能力需求
+  const capabilities = profile.capabilities;
+  let sum = 0, n = 0;
+  needs.forEach((k) => {
+    if (CAPABILITY_KEYS.includes(k)) {
+      sum += capabilities[k] || 0;
+      n++;
+    }
+  });
+  return n ? sum / n : 0;
+}
+
+// 匹配接口: GET /api/match-hexagrams?need=coding,writing&limit=5
+// 返回按匹配度排序的卦列表</code></pre>
+  </div>
+  
+  <div id="config-flow">
+    <h3>4.3 配置同步流程</h3>
+    <div class="diagram">
+      <div class="diagram-title">API Key 配置同步</div>
+      <pre>
+┌─────────────┐
+│ config.html │
+│ 用户填写Key │
+└──────┬──────┘
+       │
+       ▼ POST /api/config
+┌──────────────────────────────────────────────────────────────────────┐
+│                        server.js 处理                                │
+├──────────────────────────────────────────────────────────────────────┤
+│                                                                       │
+│  1. 保存到 config.json                                               │
+│     { apiKey, provider, modelPrimary, portMain, portHexStart }       │
+│                                                                       │
+│  2. 写入 .env 文件                                                   │
+│     ZAI_API_KEY=xxx 或 OPENAI_API_KEY=xxx                            │
+│                                                                       │
+│  3. 同步到阴 auth-profiles.json                                      │
+│     yin/agents/main/agent/auth-profiles.json                         │
+│                                                                       │
+│  4. 同步到64卦 auth-profiles.json                                    │
+│     hexes/{卦名}/agents/main/agent/auth-profiles.json                │
+│                                                                       │
+│  5. 更新阴和64卦的 moltbot.json                                      │
+│     agents.defaults.model.primary = modelPrimary                     │
+│                                                                       │
+└──────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│  所有实例（阴 + 64卦）均使用相同的 API Key 和模型配置                 │
+│  无需重启，下次请求时自动生效                                         │
+└──────────────────────────────────────────────────────────────────────┘
+      </pre>
+    </div>
+  </div>
+</section>
+
+<!-- 5. API接口详解 -->
+<section id="api">
+  <h2>五、API接口详解</h2>
+  
+  <h3>5.1 配置相关</h3>
+  <table>
+    <tr>
+      <th>接口</th>
+      <th>方法</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>/api/config</td>
+      <td>GET</td>
+      <td>获取当前配置（含 providers 列表）</td>
+    </tr>
+    <tr>
+      <td>/api/config</td>
+      <td>POST</td>
+      <td>保存配置（apiKey, provider, modelPrimary, ports）</td>
+    </tr>
+    <tr>
+      <td>/api/config/check-ports</td>
+      <td>GET</td>
+      <td>检测端口占用，自动查找空闲端口</td>
+    </tr>
+  </table>
+  
+  <h3>5.2 机器人管理</h3>
+  <table>
+    <tr>
+      <th>接口</th>
+      <th>方法</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>/api/robots</td>
+      <td>GET</td>
+      <td>获取阴 + 64卦状态列表</td>
+    </tr>
+    <tr>
+      <td>/api/open-tui/:robot</td>
+      <td>POST</td>
+      <td>启动指定机器人（打开TUI终端）</td>
+    </tr>
+    <tr>
+      <td>/api/stop/:robot</td>
+      <td>POST</td>
+      <td>停止指定机器人</td>
+    </tr>
+    <tr>
+      <td>/api/close-all-terminals</td>
+      <td>POST</td>
+      <td>关闭所有由面板打开的终端</td>
+    </tr>
+  </table>
+  
+  <h3>5.3 项目管理</h3>
+  <table>
+    <tr>
+      <th>接口</th>
+      <th>方法</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>/api/projects</td>
+      <td>GET</td>
+      <td>获取项目列表</td>
+    </tr>
+    <tr>
+      <td>/api/projects</td>
+      <td>POST</td>
+      <td>创建项目（可选 templateId）</td>
+    </tr>
+    <tr>
+      <td>/api/projects/:id</td>
+      <td>GET</td>
+      <td>获取项目详情</td>
+    </tr>
+    <tr>
+      <td>/api/projects/:id</td>
+      <td>PUT</td>
+      <td>更新项目（hexIds, hexSkills, tasks等）</td>
+    </tr>
+    <tr>
+      <td>/api/projects/:id</td>
+      <td>DELETE</td>
+      <td>删除项目</td>
+    </tr>
+    <tr>
+      <td>/api/projects/:id/yang-configure</td>
+      <td>POST</td>
+      <td>阳自动配置（调用LLM推荐hexSkills）</td>
+    </tr>
+    <tr>
+      <td>/api/projects/:id/assign-tasks</td>
+      <td>POST</td>
+      <td>智能分配任务给匹配的卦</td>
+    </tr>
+    <tr>
+      <td>/api/project-templates</td>
+      <td>GET</td>
+      <td>获取项目模板列表</td>
+    </tr>
+  </table>
+  
+  <h3>5.4 对话相关</h3>
+  <table>
+    <tr>
+      <th>接口</th>
+      <th>方法</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>/api/yin/chat</td>
+      <td>POST</td>
+      <td>与阴对话，返回 taskId</td>
+    </tr>
+    <tr>
+      <td>/api/yin/task/:taskId</td>
+      <td>GET</td>
+      <td>轮询获取阴对话结果</td>
+    </tr>
+    <tr>
+      <td>/api/hex/chat</td>
+      <td>POST</td>
+      <td>与卦对话（单聊/群聊），返回 taskId</td>
+    </tr>
+    <tr>
+      <td>/api/hex/task/:taskId</td>
+      <td>GET</td>
+      <td>轮询获取卦对话结果</td>
+    </tr>
+    <tr>
+      <td>/api/chat-history/:projectId/:mode</td>
+      <td>GET</td>
+      <td>获取聊天历史（mode: yin/discuss/single）</td>
+    </tr>
+    <tr>
+      <td>/api/chat-history/:projectId/:mode</td>
+      <td>DELETE</td>
+      <td>清空聊天历史</td>
+    </tr>
+  </table>
+  
+  <h3>5.5 技能相关</h3>
+  <table>
+    <tr>
+      <th>接口</th>
+      <th>方法</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>/api/skills</td>
+      <td>GET</td>
+      <td>获取技能列表</td>
+    </tr>
+    <tr>
+      <td>/api/skills</td>
+      <td>PUT</td>
+      <td>更新技能库</td>
+    </tr>
+    <tr>
+      <td>/api/skills/templates</td>
+      <td>GET</td>
+      <td>获取技能模板列表</td>
+    </tr>
+  </table>
+  
+  <h3>5.6 卦画像与能力</h3>
+  <table>
+    <tr>
+      <th>接口</th>
+      <th>方法</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>/api/hexagrams</td>
+      <td>GET</td>
+      <td>获取64卦能力画像</td>
+    </tr>
+    <tr>
+      <td>/api/hexagrams/:id</td>
+      <td>GET/PUT</td>
+      <td>获取/更新单个卦画像</td>
+    </tr>
+    <tr>
+      <td>/api/match-hexagrams</td>
+      <td>GET</td>
+      <td>能力匹配（?need=coding,writing&limit=5）</td>
+    </tr>
+    <tr>
+      <td>/api/hex/:id/label</td>
+      <td>GET/PUT</td>
+      <td>获取/设置卦标签</td>
+    </tr>
+  </table>
+  
+  <h3>5.7 系统监控</h3>
+  <table>
+    <tr>
+      <th>接口</th>
+      <th>方法</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>/api/system</td>
+      <td>GET</td>
+      <td>系统负载（CPU、内存、负载均值）</td>
+    </tr>
+    <tr>
+      <td>/api/health</td>
+      <td>GET</td>
+      <td>健康检查</td>
+    </tr>
+    <tr>
+      <td>/api/yin/gateway/health</td>
+      <td>GET</td>
+      <td>阴网关健康检查</td>
+    </tr>
+  </table>
+</section>
+
+<!-- 6. 技术实现原理 -->
+<section id="tech">
+  <h2>六、技术实现原理</h2>
+  
+  <h3>6.1 进程管理</h3>
+  <div class="card">
+    <div class="card-title">终端窗口管理</div>
+    <p>面板通过 osascript (macOS) 或 spawn (Linux/Windows) 管理终端窗口：</p>
+    <pre><code>// macOS: 使用 osascript 打开新终端
+const script = `tell application "Terminal" to do script "${shellCmd}"`;
+spawnSync('osascript', ['-e', script]);
+
+// 窗口复用：记录窗口ID，避免重复开窗
+const ID_FILE = `.panel-window-${robot}`;
+// 再次启动时先检查窗口是否存在，存在则激活</code></pre>
+  </div>
+  
+  <h3>6.2 端口检测</h3>
+  <div class="card">
+    <div class="card-title">端口占用检测</div>
+    <pre><code>// 使用 lsof 检测端口
+function isPortInUse(port) {
+  try {
+    execSync('lsof -ti :' + port, { stdio: 'pipe' });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+// 批量检测面板相关端口（18789, 18791~18854）
+function getPortsInUse() {
+  const out = execSync('lsof -iTCP -sTCP:LISTEN -P -n', { encoding: 'utf8' });
+  // 解析出所有 LISTEN 端口
+}</code></pre>
+  </div>
+  
+  <h3>6.3 模型提供商加载</h3>
+  <div class="card">
+    <div class="card-title">动态加载模型目录</div>
+    <pre><code>// 从 openclaw 的 pi-ai 包加载模型列表
+function loadProvidersFromPiAi() {
+  const piPath = path.join(OPENCLAW_DIR, 
+    'node_modules/@mariozechner/pi-ai/dist/models.generated.js');
+  const content = fs.readFileSync(piPath, 'utf8');
+  // 解析 MODELS 对象，提取各 provider 的模型列表
+}
+
+// 支持的提供商
+const PROVIDERS = {
+  zai: { envKey: 'ZAI_API_KEY', label: '智谱 ZAI', models: [...] },
+  openai: { envKey: 'OPENAI_API_KEY', label: 'OpenAI', models: [...] },
+  anthropic: { envKey: 'ANTHROPIC_API_KEY', label: 'Anthropic', models: [...] },
+  // ... 更多提供商
+};</code></pre>
+  </div>
+  
+  <h3>6.4 消息上下文构建</h3>
+  <div class="card">
+    <div class="card-title">对话上下文注入</div>
+    <pre><code>// 与阴对话时注入项目上下文
+function buildYinMessages(projectId, message, history) {
+  const project = getProject(projectId);
+  const hexNames = project.hexIds.map(formatHexNameWithLabel).join(', ');
+  
+  const systemPrompt = `你是阴，平台总控。
+当前项目：${project.name}
+项目卦象：${hexNames}
+项目描述：${project.description}`;
+  
+  return [
+    { role: 'system', content: systemPrompt },
+    ...history,
+    { role: 'user', content: message }
+  ];
+}
+
+// 卦群聊时注入其他卦信息
+function buildHexDiscussContext(hexIds, speakingHexId) {
+  const others = hexIds.filter(id => id !== speakingHexId);
+  const context = others.map(formatHexNameWithLabel).join(', ');
+  return `你是${getHexName(speakingHexId)}，正在与${context}讨论...`;
+}</code></pre>
+  </div>
+  
+  <h3>6.5 数据持久化</h3>
+  <div class="card">
+    <div class="card-title">JSON文件存储</div>
+    <p>当前版本使用本地JSON文件存储，位于 <code>panel-web/data/</code>：</p>
+    <ul>
+      <li><strong>projects.json</strong> - 项目列表</li>
+      <li><strong>chat_{mode}_{projectId}.json</strong> - 聊天历史</li>
+      <li><strong>hexagrams.json</strong> - 卦能力画像</li>
+      <li><strong>decisions.json</strong> - 决策日志</li>
+      <li><strong>revenue.json</strong> - 收益记录</li>
+      <li><strong>reports.json</strong> - 汇报记录</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. 部署与运维 -->
+<section id="deploy">
+  <h2>七、部署与运维</h2>
+  
+  <h3>7.1 安装流程</h3>
+  <div class="flow">
+    <div class="flow-item">git clone</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-item">chmod +x *.sh</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-item">./install.sh</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-item">./start-panel.sh</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-item">配置 API Key</div>
+  </div>
+  
+  <h4>install.sh 做了什么</h4>
+  <ol>
+    <li>拉取 openclaw 到 <code>openclaw/</code> 目录</li>
+    <li>从 <code>hex-template/</code> 生成64个卦目录到 <code>hexes/</code></li>
+    <li>生成 <code>workers.conf</code>（卦与端口映射）</li>
+    <li>配置 <code>yin/moltbot.json</code></li>
+    <li>安装 panel-web 依赖</li>
+  </ol>
+  
+  <h3>7.2 启动方式</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-title">Mac 用户</div>
+      <p>双击 <code>start-panel.command</code>，自动打开浏览器访问 http://localhost:3999</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Linux/终端用户</div>
+      <p>执行 <code>./start-panel.sh</code>，手动打开 http://localhost:3999</p>
+    </div>
+  </div>
+  
+  <h3>7.3 Docker 部署</h3>
+  <pre><code># 使用 docker-compose
+docker-compose up -d
+
+# 单独构建面板镜像
+docker build -f Dockerfile.panel -t yinova-panel .</code></pre>
+  
+  <h3>7.4 端口规划</h3>
+  <table>
+    <tr>
+      <th>服务</th>
+      <th>默认端口</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>Panel Web</td>
+      <td>3999</td>
+      <td>Web控制台</td>
+    </tr>
+    <tr>
+      <td>阴主网关</td>
+      <td>18789</td>
+      <td>HTTP/WS Gateway</td>
+    </tr>
+    <tr>
+      <td>64卦网关</td>
+      <td>18791~18854</td>
+      <td>每卦一个端口</td>
+    </tr>
+  </table>
+  
+  <h3>7.5 常见问题排查</h3>
+  <div class="highlight">
+    <div class="highlight-title">阴网关连不上</div>
+    <p>1. 先点击「阴·启动」<br>2. 检查 <code>yin/moltbot.json</code> 中 <code>gateway.http.endpoints.chatCompletions.enabled = true</code><br>3. 复制项目后重新执行 <code>./install.sh</code> 修正路径</p>
+  </div>
+  
+  <div class="highlight">
+    <div class="highlight-title">端口被占用</div>
+    <p>配置页点击「检测端口占用」，系统会自动查找空闲端口并更新 config.json、workers.conf、各 moltbot.json</p>
+  </div>
+  
+  <div class="highlight">
+    <div class="highlight-title">API调用失败</div>
+    <p>1. 检查配置页的 API Key 是否正确<br>2. 确认提供商选择正确<br>3. 检查网络连接（国内用户推荐使用智谱ZAI）</p>
+  </div>
+</section>
+
+</div>
+
+<div class="footer">
+  <p>Yinova · 多AI员工协同办公平台 · v1.3.1</p>
+  <p>Licensed under GPL v3 · <a href="https://github.com/goldct/yinova" style="color:var(--gold-dim);">GitHub</a></p>
+</div>
+
+</body>
+</html>
